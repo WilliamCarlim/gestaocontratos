@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Controle de Contratos</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="theme-toggle-container">
+        <button id="themeToggle" class="theme-toggle" aria-label="Alternar tema">
+            <span class="theme-icon">🌙</span>
+        </button>
+    </div>
+    
+    <div class="container">
+        <header>
+            <div class="header-icon">📄</div>
+            <h1>Controle de Contratos</h1>
+            <p class="subtitle">Sistema de Gestão e Controle de Contratos</p>
+        </header>
+
+        <!-- Seção de Cadastros Auxiliares -->
+        <div class="auxiliary-section">
+            <div class="section-header">
+                <h2>⚙️ Cadastros Auxiliares</h2>
+                <button class="btn-toggle" id="toggleAuxiliary">Mostrar</button>
+            </div>
+            <div class="auxiliary-content" id="auxiliaryContent" style="display: none;">
+                <!-- Cadastro de Tipos de Contrato -->
+                <div class="auxiliary-card">
+                    <h3>📋 Tipos de Contrato</h3>
+                    <div class="auxiliary-form">
+                        <input type="text" id="contractTypeInput" placeholder="Nome do tipo de contrato..." maxlength="100">
+                        <div class="auxiliary-form-actions">
+                            <button class="btn-add-small" id="addContractTypeBtn">+ Adicionar</button>
+                            <button class="btn-cancel-small" id="cancelContractTypeBtn" style="display: none;">Cancelar</button>
+                        </div>
+                    </div>
+                    <ul class="auxiliary-list" id="contractTypesList"></ul>
+                </div>
+
+                <!-- Cadastro de Diretorias -->
+                <div class="auxiliary-card">
+                    <h3>🏢 Diretorias</h3>
+                    <div class="auxiliary-form">
+                        <input type="text" id="directorateInput" placeholder="Nome da diretoria..." maxlength="100">
+                        <div class="auxiliary-form-actions">
+                            <button class="btn-add-small" id="addDirectorateBtn">+ Adicionar</button>
+                            <button class="btn-cancel-small" id="cancelDirectorateBtn" style="display: none;">Cancelar</button>
+                        </div>
+                    </div>
+                    <ul class="auxiliary-list" id="directoratesList"></ul>
+                </div>
+
+                <!-- Cadastro de Gestores -->
+                <div class="auxiliary-card">
+                    <h3>👤 Gestores</h3>
+                    <div class="auxiliary-form">
+                        <input type="text" id="managerNameInput" placeholder="Nome do gestor..." maxlength="100">
+                        <input type="email" id="managerEmailInput" placeholder="E-mail (opcional)" maxlength="255">
+                        <input type="tel" id="managerPhoneInput" placeholder="Telefone (opcional)" maxlength="20">
+                        <div class="auxiliary-form-actions">
+                            <button class="btn-add-small" id="addManagerBtn">+ Adicionar</button>
+                            <button class="btn-cancel-small" id="cancelManagerBtn" style="display: none;">Cancelar</button>
+                        </div>
+                    </div>
+                    <ul class="auxiliary-list" id="managersList"></ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Formulário de Contrato -->
+        <div class="contract-form-section">
+            <h2>➕ Novo Contrato</h2>
+            <form id="contractForm" class="contract-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="contractType">📋 Tipo de Contrato *</label>
+                        <select id="contractType" required>
+                            <option value="">Selecione um tipo...</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="contractName">📄 Nome do Contrato *</label>
+                        <input type="text" id="contractName" placeholder="Nome do contrato..." required maxlength="255">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="startDate">📅 Data de Início *</label>
+                        <input type="date" id="startDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="endDate">⏰ Data de Vencimento *</label>
+                        <input type="date" id="endDate" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="directorate">🏢 Diretoria Responsável *</label>
+                        <select id="directorate" required>
+                            <option value="">Selecione uma diretoria...</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="manager">👤 Gestor Responsável *</label>
+                        <select id="manager" required>
+                            <option value="">Selecione um gestor...</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="contractDescription">📝 Descrição (opcional)</label>
+                    <textarea id="contractDescription" placeholder="Descrição adicional do contrato..." rows="3" maxlength="1000"></textarea>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn-add" id="saveContractBtn">
+                        <span>+</span> Salvar Contrato
+                    </button>
+                    <button type="button" class="btn-cancel" id="cancelContractBtn" style="display: none;">
+                        Cancelar Edição
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Estatísticas -->
+        <div class="stats-section">
+            <div class="stat-card">
+                <span class="stat-label">Total de Contratos</span>
+                <span class="stat-value" id="totalContractsCount">0</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-label">Contratos Ativos</span>
+                <span class="stat-value" id="activeContractsCount">0</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-label">Próximos a Vencer</span>
+                <span class="stat-value" id="expiringContractsCount">0</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-label">Vencidos</span>
+                <span class="stat-value" id="expiredContractsCount">0</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-label">Mês Final</span>
+                <span class="stat-value" id="lastMonthContractsCount">0</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-label">Renovados</span>
+                <span class="stat-value" id="renewedContractsCount">0</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-label">Cancelados</span>
+                <span class="stat-value" id="cancelledContractsCount">0</span>
+            </div>
+        </div>
+
+        <!-- Filtros e Busca -->
+        <div class="filters-section">
+            <div class="search-wrapper">
+                <input type="text" id="searchInput" placeholder="🔍 Buscar contratos..." maxlength="100">
+            </div>
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-filter="all">Todos</button>
+                <button class="filter-btn" data-filter="active">Ativos</button>
+                <button class="filter-btn" data-filter="expiring">Próximos a Vencer</button>
+                <button class="filter-btn" data-filter="lastMonth">⚠️ Mês Final</button>
+                <button class="filter-btn" data-filter="expired">Vencidos</button>
+                <button class="filter-btn" data-filter="cancelled">Cancelados</button>
+                <button class="filter-btn" data-filter="renewed">🔄 Renovados</button>
+            </div>
+        </div>
+
+        <!-- Lista de Contratos -->
+        <div class="contracts-section">
+            <div class="contracts-header">
+                <h2>📋 Contratos Cadastrados</h2>
+            </div>
+            <div id="contractsList" class="contracts-list">
+                <!-- Contratos serão inseridos aqui via JavaScript -->
+            </div>
+            <div id="emptyState" class="empty-state">
+                <p>✨ Nenhum contrato cadastrado</p>
+                <p class="empty-hint">Adicione um contrato acima para começar!</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Supabase Client Library -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <!-- Configuração -->
+    <script src="config.js"></script>
+    <!-- Script principal -->
+    <script src="script.js"></script>
+</body>
+</html>
+
